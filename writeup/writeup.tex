@@ -1397,6 +1397,8 @@ We demonstrate the use of big monodromy in arithmetic statistics with an example
   j & U\hookrightarrow\mathbb G_{a,k} & The open inclusion \\
   K & \mathsf{Field} & The function field $k(U)$ \\
   u_0 & \operatorname{Spec}(K^{\mathrm{sep}})\to U & A geometric generic point \\
+  \mathcal L_\chi & \mathsf{LocSys}_{\mathbb F_\ell}(\mathbb G_{m,L}) & The Kummer sheaf of a character $\chi$, for $L:\mathsf{Field}$ \\
+  \mathcal L_\chi(h) & \mathsf{LocSys}_{\mathbb F_\ell}(V) & The pullback $h^*\mathcal L_\chi$ along $h:V\to\mathbb G_{m,L}$ \\
 \end{notationtable}
 \end{notation}
 
@@ -1410,34 +1412,29 @@ Hall reproves Yu's theorem \cite{Yu1996} that the mod-$\ell$ geometric monodromy
 \begin{custom}{Inertia Representations of Middle Convolution}\label{thm:local-monodromy-middle-convolution}
 Let $\mathcal F:\mathsf{LocSys}_{\mathbb F_\ell}(U)$ be geometrically irreducible and tame with respect to $U\hookrightarrow\mathbb P^1_k$. 
 Assume that $\operatorname{rank}(\mathcal F)\ge2$, or that $\mathcal F$ is ramified at at least two geometric points of $S$.
-For $N:\mathbb N$ with $N\mid(q-1)$, let $\chi:\mu_N(k)\to\mathbb F_\ell^\times$ be a nontrivial character. For the associated rank-one Kummer sheaf $\mathcal L_\chi:\mathsf{LocSys}_{\mathbb F_\ell}(\mathbb G_{m,k})$, there is a geometrically irreducible tame lisse sheaf $\mathcal G:\mathsf{LocSys}_{\mathbb F_\ell}(U)$ with
+For $N:\mathbb N$ with $N\mid(q-1)$, let $\chi:\mu_N(k)\to\mathbb F_\ell^\times$ be a nontrivial character. For the associated rank-one Kummer sheaf $\mathcal L_\chi$, there is a geometrically irreducible tame lisse sheaf $\mathcal G:\mathsf{LocSys}_{\mathbb F_\ell}(U)$ with
 \[
 j^*\operatorname{MC}_\chi\bigl(j_{!*}(\mathcal F[1])\bigr)\cong\mathcal G[1].
 \]
-For $t:U(k^{\mathrm{sep}})$, put $V_t:=U_{k^{\mathrm{sep}}}\setminus\{t\}$ and let $i_t:V_t\hookrightarrow\mathbb P^1_{k^{\mathrm{sep}}}$ be the inclusion. Define
+For $t:U(k^{\mathrm{sep}})$, put $V_t:=U_{k^{\mathrm{sep}}}\setminus\{t\}$ and let $i_t:V_t\hookrightarrow\mathbb P^1_{k^{\mathrm{sep}}}$ be the inclusion. Put
 \[
-\tau_t:V_t\longrightarrow\mathbb G_{m,k^{\mathrm{sep}}},\qquad x\mapsto t-x,
+\mathcal M_t:=\mathcal F_{k^{\mathrm{sep}}}|_{V_t}\otimes_{\mathbb F_\ell}\mathcal L_\chi(t-x):\mathsf{LocSys}_{\mathbb F_\ell}(V_t),
 \]
-and put $\mathcal M_t:=\mathcal F_{k^{\mathrm{sep}}}|_{V_t}\otimes_{\mathbb F_\ell}\tau_t^*\mathcal L_{\chi,k^{\mathrm{sep}}}:\mathsf{LocSys}_{\mathbb F_\ell}(V_t)$. 
-The geometric stalk of $\mathcal G$ is given by 
+where $(t-x):V_t\to\mathbb G_{m,k^{\mathrm{sep}}}$.
+The geometric stalk of $\mathcal G$ at $t$ is given by 
 \[
 \mathcal G_t
 \cong\operatorname{Im}\!\left(
 \mathrm H_c^1(V_t,\mathcal M_t)\longrightarrow\mathrm H^1(V_t,\mathcal M_t)
 \right)\cong\mathrm H^1\!\left(\mathbb P^1_{k^{\mathrm{sep}}},(i_t)_*\mathcal M_t\right),
 \]
-where the arrow forgets supports and $(i_t)_*$ is the ordinary sheaf pushforward; c.f. \cite[\S4.1]{Hall2008}.
-After base change to $k^{\mathrm{sep}}$, let $\mathcal F(s)$ and $\mathcal G(s)$ be the inertia representations from \cref{def:ramification-tameness} at $s:S(k^{\mathrm{sep}})$.
-Let $\chi_s:I_s\to\mathbb F_\ell^\times$ be the character of the inertia representation at $s$ of the pullback of $\mathcal L_\chi$ along 
+For $s:S(k^{\mathrm{sep}})$, let the inertia representations $\mathcal F_{k^{\mathrm{sep}}}(s),\mathcal G_{k^{\mathrm{sep}}}(s):\mathsf{Rep}^{\mathrm{fin}}_{\mathbb F_\ell}(I_s)$ as in \cref{def:ramification-tameness}.
+Let $\chi_s:I_s\to\mathbb F_\ell^\times$ be the character of the inertia representation at $s$ of $\mathcal L_\chi(x-s)$, where $(x-s):\mathbb G_{a,k^{\mathrm{sep}}}\setminus\{s\}\to\mathbb G_{m,k^{\mathrm{sep}}}$.
+Write $\mathbb F_\ell(\chi_s):\mathsf{Rep}^{\mathrm{fin}}_{\mathbb F_\ell}(I_s)$ for the $1$-dimensional representation by $g\cdot a=\chi_s(g)a$. Then, 
 \[
-\mathbb G_{a,k^{\mathrm{sep}}}\setminus\{s\}
-\longrightarrow\mathbb G_{m,k^{\mathrm{sep}}},\qquad x\mapsto x-s.
-\]
-Write $\mathbb F_\ell(\chi_s)$ for the one-dimensional representation with action $g\cdot a=\chi_s(g)a$. Then there is an isomorphism of inertia representations
-\[
-\frac{\mathcal G(s)}{\mathcal G(s)^{I_s}}
+\frac{\mathcal G_{k^{\mathrm{sep}}}(s)}{\mathcal G_{k^{\mathrm{sep}}}(s)^{I_s}}
 \cong
-\left(\frac{\mathcal F(s)}{\mathcal F(s)^{I_s}}\right)
+\left(\frac{\mathcal F_{k^{\mathrm{sep}}}(s)}{\mathcal F_{k^{\mathrm{sep}}}(s)^{I_s}}\right)
 \otimes_{\mathbb F_\ell}\mathbb F_\ell(\chi_s),
 \]
 where superscript $I_s$ denotes inertia invariants; c.f. \cite[Theorem~2.9.7(2) and Corollary~3.3.6(1)]{Katz1996}. 
@@ -1449,16 +1446,30 @@ E_\chi:=\mathbb G_{m,k}\times^{\mu_2(k)}\mathbb F_\ell
 \cong\left.\left(\coprod_{m\,:\,\mathbb F_\ell}\mathbb G_{m,k}\right)\middle/\mu_2(k)\right.\longrightarrow\mathbb G_{m,k},
 \qquad (z,m)\cdot\xi=\bigl(z\xi,\chi(\xi)^{-1}m\bigr),
 \]
-where $z:\mathbb G_{m,k}(R)$ for $R:\mathsf{Alg}_k$, $\xi:\mu_2(k)$, and $m:\mathbb F_\ell$. 
-Suppose that $\mathcal F:=f^*\mathcal L_\chi:\mathsf{LocSys}_{\mathbb F_\ell}(U)$ where $f:U\to\mathbb G_{m,k}$ is the polynomial map restricted to $U$.
-It has rank one, and at each of the $2g$ geometric points $s:S(k^{\mathrm{sep}})$, a tame inertia generator acts on $\mathcal F(s)$ by $-1$, since $f$ has a simple zero at $s$. 
+where $z:\mathbb G_{m,k}(R)$, $R:\mathsf{Alg}_k$, $\xi:\mu_2(k)$, and $m:\mathbb F_\ell$. 
+Let $\mathcal F:=\mathcal L_\chi(f(x)):\mathsf{LocSys}_{\mathbb F_\ell}(U)$ for $f:U\to\mathbb G_{m,k}$ the previously fixed polynomial map restricted to $U$.
+It has rank one, and at each of the $2g$ geometric points $s:S(k^{\mathrm{sep}})$, a tame inertia generator acts on $\mathcal F_{k^{\mathrm{sep}}}(s)$ by $-1$, since $f$ has a simple zero at $s$. 
 It is unramified at $\infty$, since $\deg(f)=2g$ is even, so $\mathcal F$ is tame.
 
-Let $\mathcal G$ be the lisse sheaf supplied by \cref{thm:local-monodromy-middle-convolution}. For $t:U(k^{\mathrm{sep}})$, let $q_t:\mathcal C_t\to\mathbb P^1_{k^{\mathrm{sep}}}$ be the finite double cover given by the $x$-coordinate, and write $\mathbb P^1=\mathbb P^1_{k^{\mathrm{sep}}}$ in the following calculation. Multiplication of local square roots identifies $\mathcal M_t$ with the quadratic Kummer sheaf associated with $y^2=(t-x)f(x)$ on $V_t$. The involution $(x,y)\mapsto(x,-y)$ splits the pushforward into constant and sign parts:
+Let $\mathcal G$ be the lisse sheaf supplied by \cref{thm:local-monodromy-middle-convolution}. 
+For $t:U(k^{\mathrm{sep}})$, let $q_t:\mathcal C_t\to\mathbb P^1_{k^{\mathrm{sep}}}$ be the finite double cover given by the $x$-coordinate, write $\mathbb P^1=\mathbb P^1_{k^{\mathrm{sep}}}$, and put $\mathcal A_t:=(q_t)_*\underline{\mathbb F_\ell}_{\mathcal C_t}$. On $V_t$, we have
 \[
-(q_t)_*\underline{\mathbb F_\ell}_{\mathcal C_t}
-\cong\underline{\mathbb F_\ell}_{\mathbb P^1}\oplus(i_t)_*\mathcal M_t.
+\mathcal M_t
+=\mathcal L_\chi(f(x))\otimes_{\mathbb F_\ell}\mathcal L_\chi(t-x)
+\cong\mathcal L_\chi((t-x)f(x))
+\cong(\mathcal A_t|_{V_t})_\chi.
 \]
+The first isomorphism is given by multiplication of local square roots, and the last isomorphism follows from \cref{fact:isotypic-kummer-artin-schreier}. The involution $\iota_t:\mathcal C_t\to\mathcal C_t$, given by $(x,y)\mapsto(x,-y)$, induces $(a,b)\mapsto(b,a)$ on unramified stalks of $\mathcal A_t$. Thus
+\[
+\begin{gathered}
+(\iota_t^*)^2=\operatorname{id}_{\mathcal A_t},\qquad
+e_\pm:=\frac{\operatorname{id}_{\mathcal A_t}\pm\iota_t^*}{2},\\
+\mathcal A_t
+\cong\operatorname{Im}(e_+)\oplus\operatorname{Im}(e_-)
+\cong\underline{\mathbb F_\ell}_{\mathbb P^1}\oplus(i_t)_*\mathcal M_t.
+\end{gathered}
+\]
+Here $\operatorname{Im}(e_+)$ is the constant summand, while $\operatorname{Im}(e_-)|_{V_t}\cong\mathcal M_t$; both $\operatorname{Im}(e_-)$ and $(i_t)_*\mathcal M_t$ have zero stalks at the branch points.
 Consequently,
 \[
 \begin{aligned}
@@ -1480,11 +1491,11 @@ These identifications are compatible with variation in $t$, giving
 j^*\operatorname{MC}_\chi\bigl(j_{!*}(\mathcal F[1])\bigr)
 \cong\bigl(\mathbf R^1\pi_*\underline{\mathbb F_\ell}_{\mathcal C}\bigr)[1].
 \]
-Applying \cref{thm:local-monodromy-middle-convolution} to $\mathcal F$, we conclude that $\mathcal G:=\mathbf R^1\pi_*\underline{\mathbb F_\ell}_{\mathcal C}$ is geometrically irreducible and tame. At each $s:S(k^{\mathrm{sep}})$, both $\mathcal F(s)$ and $\mathbb F_\ell(\chi_s)$ have tame generator action $-1$, so the formula gives
+Applying \cref{thm:local-monodromy-middle-convolution} to $\mathcal F$, we conclude that $\mathcal G:=\mathbf R^1\pi_*\underline{\mathbb F_\ell}_{\mathcal C}$ is geometrically irreducible and tame. At each $s:S(k^{\mathrm{sep}})$, both $\mathcal F_{k^{\mathrm{sep}}}(s)$ and $\mathbb F_\ell(\chi_s)$ have tame generator action $-1$, so the formula gives
 \[
-\mathcal G(s)/\mathcal G(s)^{I_s}\cong\mathbb F_\ell
+\mathcal G_{k^{\mathrm{sep}}}(s)/\mathcal G_{k^{\mathrm{sep}}}(s)^{I_s}\cong\mathbb F_\ell
 \]
-with trivial inertia action. Thus the generator's action $T_s$ on $\mathcal G(s)$ satisfies $\operatorname{rank}(T_s-I)=1$ and $(T_s-I)^2=0$, and has one unipotent Jordan block of size two and $2g-2$ trivial blocks. The same holds for $\mathcal J[\ell]$, since the Tate twist is trivial on geometric inertia.
+with trivial inertia action. Thus the generator's action $T_s$ on $\mathcal G_{k^{\mathrm{sep}}}(s)$ satisfies $\operatorname{rank}(T_s-I)=1$ and $(T_s-I)^2=0$, and has one unipotent Jordan block of size two and $2g-2$ trivial blocks. The same holds for $\mathcal J[\ell]$, since the Tate twist is trivial on geometric inertia.
 
 \newpage 
 \appendix
