@@ -594,6 +594,7 @@ In addition, the Tate module also contains information about reduction types (c.
 \begin{notation}\label{not:ell-adic-local-systems}We use the following notation:
 \begin{notationtable}
   k & \mathsf{Field} & A field \\
+  \Gamma_L & \mathsf{Grp}^{\mathrm{pro}} & The absolute Galois group $\operatorname{Gal}(L^{\mathrm{sep}}/L)$, for $L:\mathsf{Field}$ \\
   U & \mathsf{Sch}_{\operatorname{Spec}(k)} & A Noetherian scheme over \(k\) \\
   \ell & \mathbb N & A prime with \(\ell\ne\operatorname{char}(k)\) \\
   \Lambda & \mathsf{Ring}^{\mathrm{top}} & One of \(\mathbb Z_\ell\), \(\mathbb Q_\ell\), or \(\mathbb Z/\ell^n\mathbb Z\) for \(n:\mathbb N\) \\
@@ -601,13 +602,13 @@ In addition, the Tate module also contains information about reduction types (c.
 \end{notationtable}
 \end{notation}
 
-\begin{definition}[Mod-$\ell^n$ Sheaf]
+\begin{definition}[Mod-$\ell^n$ Sheaf]\label{def:mod-elln-sheaf}
   For each $n:\mathbb N$, a \textit{mod-$\ell^n$ sheaf} on $U$ is a sheaf of $\mathbb Z/\ell^n\mathbb Z$-modules on $U_{\mathrm{\acute{e}t}}$. Denote their (symmetric monoidal $\mathbb Z/\ell^n\mathbb Z$-linear) category as
   \[
   \mathsf{Sh}(U,\mathbb Z/\ell^n\mathbb Z)
   :=\mathsf{Sh}(U_{\mathrm{\acute{e}t}},\mathsf{Mod}_{\mathbb Z/\ell^n\mathbb Z}).
   \]
-  A mod-$\ell^n$ sheaf is \textit{lisse} if it is locally constant with finite geometric stalks. We denote by $\mathsf{LocSys}_{\mathbb Z/\ell^n\mathbb Z}(U)$ the (symmetric monoidal $\mathbb Z/\ell^n\mathbb Z$-linear) full subcategory of lisse sheaves. 
+  A mod-$\ell^n$ sheaf $\mathcal F$ is \textit{lisse} if it is locally constant with finite geometric stalks. Explicitly, every geometric point of $U$ has an étale neighbourhood $v:V\to U$ with $v^*\mathcal F\cong\underline{M}_V$ for a finite $\mathbb Z/\ell^n\mathbb Z$-module $M$. We denote by $\mathsf{LocSys}_{\mathbb Z/\ell^n\mathbb Z}(U)$ the (symmetric monoidal $\mathbb Z/\ell^n\mathbb Z$-linear) full subcategory of lisse sheaves. 
 \end{definition}
 
 \begin{definition}[$\ell$-adic Sheaf]
@@ -665,13 +666,24 @@ under the canonical identification
 $$\mathcal F_{u_0}=\varinjlim_{\substack{q\,:\,V\to U\ \text{étale}\\v\,:\,\operatorname{Spec}(K^{\mathrm{sep}})\to V\ \text{geo. pt.}\\q\,\circ \,v\,=\,u_0}}\mathcal F(V)\xlongrightarrow{\sim}\omega_{u_0}(E),\qquad [(V,v),s]\mapsto s\circ v$$
 where $(s:V\rightarrow E):\mathrm{Hom}_U(V,E)=\mathcal F(V)$ is representing a section. 
 
+\begin{definition}[Finite \'{E}tale Torsor]\label{def:finite-etale-torsor}
+Let $G:\mathsf{Grp}^{\mathrm{fin}}$ and let $G_U:=\coprod_{g\,:\,G}U$ be the constant group scheme over $U$. A \textit{finite étale right $G$-torsor} over $U$ is a finite étale surjective morphism $f:Y\to U$ equipped with a right action $\alpha:Y\times_U G_U\to Y$ over $U$ such that
+\[
+(\operatorname{pr}_Y,\alpha):Y\times_U G_U\xrightarrow{\sim}Y\times_U Y
+\]
+is an isomorphism. 
+Equivalently, the induced $G$-action on the set of points of every geometric fibre of $f$ is free and transitive; c.f. \cite[\S39.11, Tag~0497]{StacksProject}.
+For a geometric point $u:\operatorname{Spec}(K^{\mathrm{sep}})\to U$. 
+Choosing $y_0:Y_u(K^{\mathrm{sep}})$ gives a noncanonical bijection $G\xrightarrow{\sim}Y_u(K^{\mathrm{sep}})$, given by $g\mapsto y_0g$.
+\end{definition}
+
 \parlabel{par:etale-representation-local-system}Conversely, given a (continuous) representation in $\mathsf{Rep}^{\mathrm{fin}}_{\Lambda}(\pi_1^{\mathrm{\acute{e}t}}(U,u_0))$
 $$\rho:\pi_1^{\mathrm{\acute{e}t}}(U,u_0)\rightarrow\mathrm{Aut}_{\mathsf{Mod}_{\Lambda}}(M)$$
 Let $N=\mathrm{Ker}(\rho)$, which is open by continuity, so $G=\pi_1^{\mathrm{\acute{e}t}}(U,u_0)/N$ is finite and $\rho$ factorizes
 $$\pi_1^{\mathrm{\acute{e}t}}(U,u_0)\twoheadrightarrow G\xlongrightarrow{\overline{\rho}}\mathrm{Aut}_{\mathsf{Mod}_{\Lambda}}(M).$$
 By Grothendieck's Galois theory (see \cref{app:grothendieck-galois-theory}), the $\pi_1^{\mathrm{\acute{e}t}}(U,u_0)$-set $G$ corresponds to a finite étale cover $f:Y\rightarrow U$ with $\omega_{u_0}(Y)\cong G$ as $\pi_1^{\mathrm{\acute{e}t}}(U,u_0)$-sets. 
 By the identification we have a free transitive right $G$-action on $\omega_{u_0}(Y)$ equivariant with the $\pi_1^{\mathrm{\acute{e}t}}(U,u_0)$-action. 
-By Grothendieck's Galois theory, this corresponds to a deck transformation of $Y$ transitive and free on each geometric fibre, which makes $Y$ an étale $G$-torsor. 
+By Grothendieck's Galois theory, this corresponds to a deck transformation of $Y$ transitive and free on each geometric fibre, which makes $Y$ an étale $G$-torsor in the sense of \cref{def:finite-etale-torsor}. 
 By finiteness of $M$, set $M_U:=(\coprod_{m\,:\, M}U\rightarrow U):\mathsf{Sch}_U$ and form the space called the \textit{contracted product}
 $$E_{\rho}:=Y\times^G M:=\left.\left(Y\times_U M_U\right)\middle/G\right.\cong\left.\left(\coprod_{m\,:\, M}Y\right)\middle/G,\right.\qquad (y,m)\cdot g=(yg,\overline{\rho}(g)^{-1}m)$$ 
 where $g:G$. 
@@ -693,6 +705,32 @@ To see that $\mathcal F_\rho$ is étale-locally constant, note that pulling back
 $$\mathcal F_\rho|_Y\cong f^*\mathcal F_\rho\cong\mathrm{Hom}_Y(-,Y\times_U E_\rho)\cong\mathrm{Hom}_Y\left(-,\coprod_{m\,:\,M}Y\right)\cong\underline{M}_Y.$$
 The case for $\Lambda=\mathbb Z_\ell$ is achieved by applying the construction for $\Lambda=\mathbb Z/\ell^n\mathbb Z$ and assembling each $n:\mathbb N$, and the case for $\Lambda=\mathbb Q_\ell$ is by rationalizing, see \cref{para:Zell} and \cref{para:Qell}.
 
+\begin{definition}[Ramification and Tameness]\label{def:ramification-tameness}
+Let $X$ be a smooth proper geometrically connected curve over $k$, let $j:U\hookrightarrow X$ be a dense open inclusion, and let $\mathcal F:\mathsf{LocSys}_\Lambda(U)$. Ramification concerns the behaviour at the omitted points of $X\setminus U$.
+Fix a geometric base point $u_0$ of $U$ and put $V:=\mathcal F_{u_0}$. For a closed point $s$ of $X\setminus U$, put
+\[
+R_s:=\widehat{\mathcal O}_{X,s},\qquad F_s:=\operatorname{Frac}(R_s).
+\]
+The ring $R_s$ is a complete, hence henselian, discrete valuation ring with residue field $\kappa(s)$. The \textit{punctured completed local neighbourhood} of $s$ is $\operatorname{Spec}(F_s)$, obtained from $\operatorname{Spec}(R_s)$ by removing its unique closed point. Reduction induces an exact sequence
+\[
+1\longrightarrow I_s\longrightarrow\Gamma_{F_s}
+\longrightarrow\Gamma_{\kappa(s)}\longrightarrow1,
+\]
+defining the \textit{inertia group} $I_s$. Its \textit{wild inertia group} $P_s$ is the unique maximal pro-$p$ subgroup of $I_s$ when $p:=\operatorname{char}(k)>0$, where pro-$p$ means an inverse limit of finite $p$-groups; in characteristic zero, $P_s$ is trivial.
+The morphism $\operatorname{Spec}(F_s)\to U$ induces, after choosing base-point identifications, the \textit{local Galois representation}
+\[
+\rho_{\mathcal F,s}:\Gamma_{F_s}
+\longrightarrow\pi_1^{\mathrm{\acute{e}t}}(U,u_0)
+\xrightarrow{\rho_{\mathcal F,u_0}}\operatorname{Aut}_\Lambda(V).
+\]
+Its restriction $\rho_{\mathcal F,s}|_{I_s}:I_s\to\operatorname{Aut}_\Lambda(V)$ is the \textit{inertia representation} at $s$, denoted
+\[
+\mathcal F(s):=\bigl(V,\rho_{\mathcal F,s}|_{I_s}\bigr).
+\]
+We say that $\mathcal F$ is \textit{unramified at $s$} if $\rho_{\mathcal F,s}(I_s)=\{\mathrm{id}_V\}$, and \textit{ramified at $s$} otherwise. It is \textit{tamely ramified at $s$} if $\rho_{\mathcal F,s}(P_s)=\{\mathrm{id}_V\}$, and \textit{wildly ramified at $s$} otherwise. In the tame case, the inertia action factors through the procyclic \textit{tame inertia group} $I_s^{\mathrm{tame}}:=I_s/P_s$.
+A lisse sheaf is \textit{tame} if it is tamely ramified at every point of $X\setminus U$. 
+\end{definition}
+
 \begin{custom}{Lisse Sheaves from Torsors}\label{ex:torsor}
   Given a finite group $G:\mathsf{Grp}^{\mathrm{fin}}$, a finitely generated $\Lambda$-module $M:\mathsf{Mod}^{\mathrm{top}}_{\Lambda}$, a continuous representation $\rho:G\rightarrow\mathrm{Aut}_\Lambda(M)$ with $G$ given the discrete topology, and a finite étale right $G$-torsor $f:Y\rightarrow U$, we construct a local system $\mathcal L_\rho:\mathsf{LocSys}_\Lambda(U)$ by following the same procedure in \cref{par:etale-representation-local-system}, \cref{para:Zell}, and \cref{para:Qell}. 
   For $\Lambda=\mathbb Z/\ell^n\mathbb Z$, as in \cref{par:etale-representation-local-system}, form the cover 
@@ -709,15 +747,38 @@ The case for $\Lambda=\mathbb Z_\ell$ is achieved by applying the construction f
     Let $K/\mathbb Q_\ell$ be a finite field extension, and let $M=K$ if $\Lambda=\mathbb Q_\ell$, $M=\mathcal O_K$ if $\Lambda=\mathbb Z_\ell$, and $M=\mathcal O_K/\ell^n\mathcal O_K$ if $\Lambda=\mathbb Z/\ell^n\mathbb Z$. 
     Choose a character $\chi:\mu_N(k)\rightarrow M^\times$; then we get the representation
     $$\rho_\chi:G\rightarrow\mathrm{Aut}_\Lambda(M),\qquad \rho_\chi(\zeta)(m):=\chi(\zeta)m.$$
-    The lisse sheaf we obtain from these data, denoted $\mathcal L_\chi$, is the \textit{Kummer sheaf} of $\chi$. 
+    The lisse sheaf we obtain from these data, denoted $\mathcal L_\chi$, is the \textit{Kummer sheaf} of $\chi$. It is tamely ramified at $0$ and $\infty$.
     \item Assume positive characteristic $\operatorname{char}(k)=p\ne \ell$. Let $Y=U=\mathbb G_{a,k}$, $G=\mathbb F_p$, and let $f:Y\rightarrow U$ be the $G$-torsor $z\mapsto z^p-z$ under the translation action $z\cdot a=z+a$.
     Let $K/\mathbb Q_\ell$ be a finite field extension containing a primitive $p$-th root of unity, and let $M=K$ if $\Lambda=\mathbb Q_\ell$, $M=\mathcal O_K$ if $\Lambda=\mathbb Z_\ell$, and $M=\mathcal O_K/\ell^n\mathcal O_K$ if $\Lambda=\mathbb Z/\ell^n\mathbb Z$.
     Choose a (additive) character $\psi:\mathbb F_p\rightarrow M^\times$; then we get the representation
     $$\rho_\psi:G\rightarrow\mathrm{Aut}_\Lambda(M),\qquad \rho_\psi(a)(m):=\psi(a)m.$$
-    The lisse sheaf we obtain from these data, denoted $\mathcal L_\psi$, is the \textit{Artin--Schreier sheaf} of $\psi$. 
+    The lisse sheaf we obtain from these data, denoted $\mathcal L_\psi$, is the \textit{Artin--Schreier sheaf} of $\psi$. For nontrivial $\psi$, it is wildly ramified at $\infty$.
   \end{enumerate}
 %   Lang sheaves generalize both Kummer and Artin--Schreier sheaves; see \cref{app:lang-sheaves}.
 \end{example}
+
+\begin{custom}{Isotypic Description of Artin--Schreier and Kummer Sheaves}\label{fact:isotypic-kummer-artin-schreier}
+For either torsor $f:Y\to U$ above, put $\mathcal A:=f_*\underline M_Y$. For $g:G$, define $T_g:\mathcal A\xrightarrow{\sim}\mathcal A$ as follows: for $v:V\to U$ étale and a locally constant $M$-valued function $a:\mathcal A(V)$, set
+\[
+(T_ga)(y):=a(yg^{-1}).
+\]
+For a character $\theta:G\to M^\times$, define its \textit{isotypic subsheaf}
+\[
+\mathcal A_\theta:=\bigcap_{g\,:\,G}\operatorname{Ker}\!\left(T_g-\theta(g)\operatorname{id}_{\mathcal A}\right).
+\]
+For the respective torsors and an étale morphism $v:V\to U$, we have
+\[
+\begin{aligned}
+\mathcal L_\chi(V)
+&\cong(f_*\underline M_Y)_\chi(V)
+\cong\left\{a:\mathcal A(V)\ \middle|\ T_\zeta a=\chi(\zeta)a\ \text{for all }\zeta:\mu_N(k)\right\},\\
+\mathcal L_\psi(V)
+&\cong(f_*\underline M_Y)_\psi(V)
+\cong\left\{a:\mathcal A(V)\ \middle|\ T_b a=\psi(b)a\ \text{for all }b:\mathbb F_p\right\}.
+\end{aligned}
+\]
+If $|G|$ is invertible in $M$, the projector $e_\theta:=\frac1{|G|}\sum_{g\,:\,G}\theta(g)^{-1}T_g$ has image $\mathcal A_\theta$. Let $d:\mathbb N$ be the least positive integer such that $g^d=1$ for every $g:G$; here $d=N$ for Kummer and $d=p$ for Artin--Schreier. If, in addition, $G$ is abelian and $M$ contains a primitive $d$-th root of unity, then $\mathcal A\cong\bigoplus_\theta\mathcal A_\theta$, where $\theta$ ranges over the $M^\times$-valued characters of $G$.
+\end{custom}
 
 \begin{example}\label{ex:etale-smooth-proper-families}A rich source of lisse sheaves is smooth proper families, as in \cref{ex:complex-smooth-proper-families}. Let
 $$f:E\rightarrow U$$
@@ -1344,7 +1405,43 @@ In \cite[\S4]{Hall2008}, Hall considers the smooth projective family
 \pi:\mathcal C\longrightarrow U,
 \]
 whose fibre $\mathcal C_t$ over $t:U$ is the smooth projective completion of the affine curve $$y^2=(t-x)f(x)$$ over $\kappa(t)$. Let $\mathcal J:=\operatorname{Pic}^0_{\mathcal C/U}$ be the relative Jacobian. 
-Hall reproves Yu's theorem \cite{Yu1996} that the mod-$\ell$ geometric monodromy group $G_\ell:=G_{\mathcal J[\ell]}^{\mathrm{geom}}$ of the $\ell$-torsion sheaf $\mathcal J[\ell]\cong\mathbf R^1\pi_*\underline{\mathbb F_\ell}_{\mathcal C}(1)$ on $U$ is the full symplectic group $\mathrm{Sp}_{2g}(\mathbb F_\ell)$, leveraging middle extensions with Kummer sheaves. 
+Hall reproves Yu's theorem \cite{Yu1996} that the mod-$\ell$ geometric monodromy group $G_\ell:=G_{\mathcal J[\ell]}^{\mathrm{geom}}$ of the $\ell$-torsion sheaf $\mathcal J[\ell]\cong\mathbf R^1\pi_*\underline{\mathbb F_\ell}_{\mathcal C}(1)$ on $U$ is the full symplectic group $\mathrm{Sp}_{2g}(\mathbb F_\ell)$, leveraging middle convolution with Kummer sheaves. 
+
+\begin{custom}{Inertia Representations of Middle Convolution}\label{thm:local-monodromy-middle-convolution}
+Let $\mathcal F:\mathsf{LocSys}_{\mathbb F_\ell}(U)$ be geometrically irreducible and tame with respect to $U\hookrightarrow\mathbb P^1_k$. 
+Assume that $\operatorname{rank}(\mathcal F)\ge2$, or that $\mathcal F$ is ramified at at least two geometric points of $S$.
+For $N:\mathbb N$ with $N\mid(q-1)$, let $\chi:\mu_N(k)\to\mathbb F_\ell^\times$ be a nontrivial character. For the associated rank-one Kummer sheaf $\mathcal L_\chi:\mathsf{LocSys}_{\mathbb F_\ell}(\mathbb G_{m,k})$, there is a geometrically irreducible tame lisse sheaf $\mathcal G:\mathsf{LocSys}_{\mathbb F_\ell}(U)$ with
+\[
+j^*\operatorname{MC}_\chi\bigl(j_{!*}(\mathcal F[1])\bigr)\cong\mathcal G[1].
+\]
+For $t:U(k^{\mathrm{sep}})$, put $V_t:=U_{k^{\mathrm{sep}}}\setminus\{t\}$ and let $i_t:V_t\hookrightarrow\mathbb P^1_{k^{\mathrm{sep}}}$ be the inclusion. Define
+\[
+\tau_t:V_t\longrightarrow\mathbb G_{m,k^{\mathrm{sep}}},\qquad x\mapsto t-x,
+\]
+and put $\mathcal M_t:=\mathcal F_{k^{\mathrm{sep}}}|_{V_t}\otimes_{\mathbb F_\ell}\tau_t^*\mathcal L_{\chi,k^{\mathrm{sep}}}:\mathsf{LocSys}_{\mathbb F_\ell}(V_t)$. 
+The geometric stalk of $\mathcal G$ is given by 
+\[
+\mathcal G_t
+\cong\operatorname{Im}\!\left(
+\mathrm H_c^1(V_t,\mathcal M_t)\longrightarrow\mathrm H^1(V_t,\mathcal M_t)
+\right)\cong\mathrm H^1\!\left(\mathbb P^1_{k^{\mathrm{sep}}},(i_t)_*\mathcal M_t\right),
+\]
+where the arrow forgets supports and $(i_t)_*$ is the ordinary sheaf pushforward; c.f. \cite[\S4.1]{Hall2008}.
+After base change to $k^{\mathrm{sep}}$, let $\mathcal F(s)$ and $\mathcal G(s)$ be the inertia representations from \cref{def:ramification-tameness} at $s:S(k^{\mathrm{sep}})$.
+Let $\chi_s:I_s\to\mathbb F_\ell^\times$ be the character of the inertia representation at $s$ of the pullback of $\mathcal L_\chi$ along 
+\[
+\mathbb G_{a,k^{\mathrm{sep}}}\setminus\{s\}
+\longrightarrow\mathbb G_{m,k^{\mathrm{sep}}},\qquad x\mapsto x-s.
+\]
+Write $\mathbb F_\ell(\chi_s)$ for the one-dimensional representation with action $g\cdot a=\chi_s(g)a$. Then there is an isomorphism of inertia representations
+\[
+\frac{\mathcal G(s)}{\mathcal G(s)^{I_s}}
+\cong
+\left(\frac{\mathcal F(s)}{\mathcal F(s)^{I_s}}\right)
+\otimes_{\mathbb F_\ell}\mathbb F_\ell(\chi_s),
+\]
+where superscript $I_s$ denotes inertia invariants; c.f. \cite[Theorem~2.9.7(2) and Corollary~3.3.6(1)]{Katz1996}. 
+\end{custom}
 
 Recall that the Kummer sheaf $\mathcal L_\chi:\mathsf{LocSys}_{\mathbb F_\ell}(\mathbb G_{m,k})$ associated with the nontrivial quadratic character $\chi:\mu_2(k)\to\mathbb F_\ell^\times$ is constructed as the $\mathbb F_\ell$-sheaf of sections of 
 \[
@@ -1353,16 +1450,41 @@ E_\chi:=\mathbb G_{m,k}\times^{\mu_2(k)}\mathbb F_\ell
 \qquad (z,m)\cdot\xi=\bigl(z\xi,\chi(\xi)^{-1}m\bigr),
 \]
 where $z:\mathbb G_{m,k}(R)$ for $R:\mathsf{Alg}_k$, $\xi:\mu_2(k)$, and $m:\mathbb F_\ell$. 
-For each $k$-morphism
-$$h:W\rightarrow \mathbb G_{m,k},\qquad (x_1,\dots,x_n)\mapsto h(x_1,\dots,x_n)$$
-we write $\mathcal L(h(x_1,\dots,x_n)):=h^*\mathcal L:\mathsf{LocSys}_{\mathbb F_\ell}(W)$. 
-Let 
-$$W=U\times_k U\setminus \{\textrm{diagonal}\}=\{(x,t):(U\times_k U)\mid x\ne t\}$$
-then we have the sheaves $\mathcal L_\chi(f(x)), \mathcal L_\chi(t-x), \mathcal L_\chi(f(x)(t-x)):\mathsf{LocSys}_{\mathbb F_\ell}(W)$. We claim that 
+Suppose that $\mathcal F:=f^*\mathcal L_\chi:\mathsf{LocSys}_{\mathbb F_\ell}(U)$ where $f:U\to\mathbb G_{m,k}$ is the polynomial map restricted to $U$.
+It has rank one, and at each of the $2g$ geometric points $s:S(k^{\mathrm{sep}})$, a tame inertia generator acts on $\mathcal F(s)$ by $-1$, since $f$ has a simple zero at $s$. 
+It is unramified at $\infty$, since $\deg(f)=2g$ is even, so $\mathcal F$ is tame.
+
+Let $\mathcal G$ be the lisse sheaf supplied by \cref{thm:local-monodromy-middle-convolution}. For $t:U(k^{\mathrm{sep}})$, let $q_t:\mathcal C_t\to\mathbb P^1_{k^{\mathrm{sep}}}$ be the finite double cover given by the $x$-coordinate, and write $\mathbb P^1=\mathbb P^1_{k^{\mathrm{sep}}}$ in the following calculation. Multiplication of local square roots identifies $\mathcal M_t$ with the quadratic Kummer sheaf associated with $y^2=(t-x)f(x)$ on $V_t$. The involution $(x,y)\mapsto(x,-y)$ splits the pushforward into constant and sign parts:
 \[
-j^*\operatorname{MC}_\chi\bigl(j_{!*}(\mathcal L_\chi(f(x))[1])\bigr)
+(q_t)_*\underline{\mathbb F_\ell}_{\mathcal C_t}
+\cong\underline{\mathbb F_\ell}_{\mathbb P^1}\oplus(i_t)_*\mathcal M_t.
+\]
+Consequently,
+\[
+\begin{aligned}
+\mathcal G_t
+&\cong\mathrm H^1\!\left(\mathbb P^1,(i_t)_*\mathcal M_t\right)
+&&\text{(fibre formula)}\\
+&\cong\mathrm H^1\!\left(\mathbb P^1,\underline{\mathbb F_\ell}_{\mathbb P^1}\oplus(i_t)_*\mathcal M_t\right)
+&&\text{since }\mathrm H^1(\mathbb P^1,\mathbb F_\ell)=0\\
+&\cong\mathrm H^1\!\left(\mathbb P^1,(q_t)_*\underline{\mathbb F_\ell}_{\mathcal C_t}\right)
+&&\text{(constant--sign decomposition)}\\
+&\cong\mathrm H^1(\mathcal C_t,\mathbb F_\ell)
+&&\text{since }q_t\text{ is finite}\\
+&\cong\left(\mathbf R^1\pi_*\underline{\mathbb F_\ell}_{\mathcal C}\right)_t
+&&\text{(proper base change)}.
+\end{aligned}
+\]
+These identifications are compatible with variation in $t$, giving
+\[
+j^*\operatorname{MC}_\chi\bigl(j_{!*}(\mathcal F[1])\bigr)
 \cong\bigl(\mathbf R^1\pi_*\underline{\mathbb F_\ell}_{\mathcal C}\bigr)[1].
 \]
+Applying \cref{thm:local-monodromy-middle-convolution} to $\mathcal F$, we conclude that $\mathcal G:=\mathbf R^1\pi_*\underline{\mathbb F_\ell}_{\mathcal C}$ is geometrically irreducible and tame. At each $s:S(k^{\mathrm{sep}})$, both $\mathcal F(s)$ and $\mathbb F_\ell(\chi_s)$ have tame generator action $-1$, so the formula gives
+\[
+\mathcal G(s)/\mathcal G(s)^{I_s}\cong\mathbb F_\ell
+\]
+with trivial inertia action. Thus the generator's action $T_s$ on $\mathcal G(s)$ satisfies $\operatorname{rank}(T_s-I)=1$ and $(T_s-I)^2=0$, and has one unipotent Jordan block of size two and $2g-2$ trivial blocks. The same holds for $\mathcal J[\ell]$, since the Tate twist is trivial on geometric inertia.
 
 \newpage 
 \appendix
