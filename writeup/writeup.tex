@@ -666,24 +666,13 @@ under the canonical identification
 $$\mathcal F_{u_0}=\varinjlim_{\substack{q\,:\,V\to U\ \text{étale}\\v\,:\,\operatorname{Spec}(K^{\mathrm{sep}})\to V\ \text{geo. pt.}\\q\,\circ \,v\,=\,u_0}}\mathcal F(V)\xlongrightarrow{\sim}\omega_{u_0}(E),\qquad [(V,v),s]\mapsto s\circ v$$
 where $(s:V\rightarrow E):\mathrm{Hom}_U(V,E)=\mathcal F(V)$ is representing a section. 
 
-\begin{definition}[Finite \'{E}tale Torsor]\label{def:finite-etale-torsor}
-Let $G:\mathsf{Grp}^{\mathrm{fin}}$ and let $G_U:=\coprod_{g\,:\,G}U$ be the constant group scheme over $U$. A \textit{finite étale right $G$-torsor} over $U$ is a finite étale surjective morphism $f:Y\to U$ equipped with a right action $\alpha:Y\times_U G_U\to Y$ over $U$ such that
-\[
-(\operatorname{pr}_Y,\alpha):Y\times_U G_U\xrightarrow{\sim}Y\times_U Y
-\]
-is an isomorphism. 
-Equivalently, the induced $G$-action on the set of points of every geometric fibre of $f$ is free and transitive; c.f. \cite[\S39.11, Tag~0497]{StacksProject}.
-For a geometric point $u:\operatorname{Spec}(K^{\mathrm{sep}})\to U$. 
-Choosing $y_0:Y_u(K^{\mathrm{sep}})$ gives a noncanonical bijection $G\xrightarrow{\sim}Y_u(K^{\mathrm{sep}})$, given by $g\mapsto y_0g$.
-\end{definition}
-
 \parlabel{par:etale-representation-local-system}Conversely, given a (continuous) representation in $\mathsf{Rep}^{\mathrm{fin}}_{\Lambda}(\pi_1^{\mathrm{\acute{e}t}}(U,u_0))$
 $$\rho:\pi_1^{\mathrm{\acute{e}t}}(U,u_0)\rightarrow\mathrm{Aut}_{\mathsf{Mod}_{\Lambda}}(M)$$
 Let $N=\mathrm{Ker}(\rho)$, which is open by continuity, so $G=\pi_1^{\mathrm{\acute{e}t}}(U,u_0)/N$ is finite and $\rho$ factorizes
 $$\pi_1^{\mathrm{\acute{e}t}}(U,u_0)\twoheadrightarrow G\xlongrightarrow{\overline{\rho}}\mathrm{Aut}_{\mathsf{Mod}_{\Lambda}}(M).$$
 By Grothendieck's Galois theory (see \cref{app:grothendieck-galois-theory}), the $\pi_1^{\mathrm{\acute{e}t}}(U,u_0)$-set $G$ corresponds to a finite étale cover $f:Y\rightarrow U$ with $\omega_{u_0}(Y)\cong G$ as $\pi_1^{\mathrm{\acute{e}t}}(U,u_0)$-sets. 
 By the identification we have a free transitive right $G$-action on $\omega_{u_0}(Y)$ equivariant with the $\pi_1^{\mathrm{\acute{e}t}}(U,u_0)$-action. 
-By Grothendieck's Galois theory, this corresponds to a deck transformation of $Y$ transitive and free on each geometric fibre, which makes $Y$ an étale $G$-torsor in the sense of \cref{def:finite-etale-torsor}. 
+By Grothendieck's Galois theory, this right $G$-action extends to $Y$ and acts freely and transitively on each geometric fibre. Thus $Y$ is a finite étale right $G$-torsor (see \cref{def:finite-etale-torsor}).
 By finiteness of $M$, set $M_U:=(\coprod_{m\,:\, M}U\rightarrow U):\mathsf{Sch}_U$ and form the space called the \textit{contracted product}
 $$E_{\rho}:=Y\times^G M:=\left.\left(Y\times_U M_U\right)\middle/G\right.\cong\left.\left(\coprod_{m\,:\, M}Y\right)\middle/G,\right.\qquad (y,m)\cdot g=(yg,\overline{\rho}(g)^{-1}m)$$ 
 where $g:G$. 
@@ -795,6 +784,41 @@ $$\bigl(\mathbf R^q f_*\underline{\Lambda}_E(m)\bigr)_{u_0}\cong\mathrm H^q_{\ma
 
 
 
+
+\subsection{Tannakian Formalism}\label{subsec:tannakian-formalism}
+
+In 1939, Tannaka showed that compact groups can be recovered from their finite-dimensional unitary representations \cite{Tannaka1939}. Grothendieck later introduced the Tannakian formalism \cite[\S1]{Milne2025TannakianOrigins}, which provides a general framework for what was discussed in \cref{subsec:complex-local-systems} and \cref{subsec:ell-adic-local-systems}.
+
+\begin{definition}[Neutral Tannakian Category]A \textit{neutral tannakian category} $\mathsf{C}$ over $\Lambda:\mathsf{Field}$ is a rigid symmetric monoidal abelian $\Lambda$-linear category, equipped with an exact faithful $\Lambda$-linear symmetric monoidal functor called the \textit{fibre functor}
+  $$\omega:\mathsf{C}\rightarrow \mathsf{Vect}_\Lambda^{\mathrm{fin}}$$
+  and is such that the scalar map $\Lambda\xrightarrow{\sim}\mathrm{End}(\mathbf 1)$ is an isomorphism. 
+\end{definition}
+
+Suppose $\Lambda:\mathsf{Field}$ is one of $\mathbb C$, $\mathbb Q_\ell$, or $\mathbb F_\ell$  with $\ell\ne \mathrm{char}(k)$ for $k:\mathsf{Field}$, then
+the category $\mathsf{LocSys}_{\Lambda}(U)$ of local systems or lisse sheaves on $U:\mathsf{Man}_{\mathbb C}$ or $U:\mathsf{Var}_{k}$ is a neutral tannakian category. 
+Its fibre functor is 
+$$\omega_{u_0}:\mathsf{LocSys}_{\Lambda}(U)\rightarrow \mathsf{Vect}_{\Lambda}^{\mathrm{fin}},\qquad \mathcal F\mapsto \mathcal F_{u_0}$$
+at a base point $u_0:U$ or geometric point $u_0:\mathrm{Spec}(K^{\mathrm{sep}})\rightarrow U$.
+
+
+\begin{definition}[Tannakian Group]Let $\mathsf C$ be a neutral Tannakian category over $\Lambda:\mathsf{Field}$ with fibre functor $\omega:\mathsf{C}\rightarrow \mathsf{Vect}_\Lambda^{\mathrm{fin}}$, then its \textit{Tannakian group} is the functor $G:\mathsf{Alg}_\Lambda\rightarrow\mathsf{Grp}$
+  $$G(R)=\mathrm{Aut}^{\otimes}(\omega_R),\qquad \omega_R(\mathcal F):=\omega(\mathcal F)\otimes_\Lambda R,\qquad {\mathcal F:\mathsf C}$$
+  where $\mathrm{Aut}^\otimes$ denotes the natural automorphisms compatible with tensor products and the tensor unit. 
+  Moreover, the \textit{monodromy group} of $\mathcal F:\mathsf C$ is the functor $G_\mathcal{F}:\mathsf{Alg}_\Lambda\rightarrow\mathsf{Grp}$
+  $$G_{\mathcal F}(R)=\mathrm{Aut}^\otimes(\omega_R\mid_{\langle\mathcal F\rangle_\otimes})$$
+  where $\langle\mathcal F\rangle_\otimes$ is the strictly full subcategory of $\mathsf C$ consisting of subquotients of finite direct sums of tensor products of $\mathcal F$ and $\mathcal F^\vee$, including the empty tensor product $\mathbf1$. 
+  We remark that this subcategory is also neutral Tannakian over the same field. 
+\end{definition}
+
+\begin{theorem}[Tannakian Reconstruction Theorem]
+  Let $\mathsf C$ be a neutral Tannakian category over $\Lambda:\mathsf{Field}$ with fibre functor $\omega:\mathsf{C}\rightarrow \mathsf{Vect}_\Lambda^{\mathrm{fin}}$, then its Tannakian group $G:\mathsf{Alg}_\Lambda\rightarrow\mathsf{Grp}$ is representable as an affine group scheme. Moreover $\omega$ induces a $\Lambda$-linear symmetric monoidal equivalence of categories
+  $$\mathsf{C}\simeq^{\otimes}\mathsf{Rep}^{\mathrm{alg},\mathrm{fin}}_\Lambda(G)$$
+  where the right hand side is the category of algebraic representations of an affine group scheme. 
+\end{theorem}
+
+\begin{proof}
+c.f. \cite[Theorem~2.11]{DeligneMilne1982}.
+\end{proof}
 
 \section{Perverse Sheaves}\label{sec:perverse-sheaves}
 \subsection{Constructible Sheaves}
@@ -1450,26 +1474,38 @@ where $z:\mathbb G_{m,k}(R)$, $R:\mathsf{Alg}_k$, $\xi:\mu_2(k)$, and $m:\mathbb
 Let $\mathcal F:=\mathcal L_\chi(f(x)):\mathsf{LocSys}_{\mathbb F_\ell}(U)$ for $f:U\to\mathbb G_{m,k}$ the previously fixed polynomial map restricted to $U$.
 It has rank one, and at each of the $2g$ geometric points $s:S(k^{\mathrm{sep}})$, a tame inertia generator acts on $\mathcal F_{k^{\mathrm{sep}}}(s)$ by $-1$, since $f$ has a simple zero at $s$. 
 It is unramified at $\infty$, since $\deg(f)=2g$ is even, so $\mathcal F$ is tame.
+For $t:U(k^{\mathrm{sep}})$, let $q_t:\mathcal C_t\to\mathbb P^1_{k^{\mathrm{sep}}}$ be the finite double cover given by the $x$-coordinate, write $\mathbb P^1=\mathbb P^1_{k^{\mathrm{sep}}}$, and put $\mathcal A_t:=(q_t)_*\underline{\mathbb F_\ell}_{\mathcal C_t}$. Let $\iota_t:\mathcal C_t\to\mathcal C_t$ be the involution $(x,y)\mapsto(x,-y)$. Over $V_t$, the restriction of $q_t$ is the square-root torsor for $(t-x)f(x)$. By \cref{fact:isotypic-kummer-artin-schreier}, the $\chi$-isotypic subsheaf of $\mathcal A_t|_{V_t}$ satisfies
+\[
+\mathcal L_\chi((t-x)f(x))
+\cong(\mathcal A_t|_{V_t})_\chi
+=\left.\operatorname{Ker}\!\left(\iota_t^*+\operatorname{id}_{\mathcal A_t}\right)\right|_{V_t}.
+\]
 
 Let $\mathcal G$ be the lisse sheaf supplied by \cref{thm:local-monodromy-middle-convolution}. 
-For $t:U(k^{\mathrm{sep}})$, let $q_t:\mathcal C_t\to\mathbb P^1_{k^{\mathrm{sep}}}$ be the finite double cover given by the $x$-coordinate, write $\mathbb P^1=\mathbb P^1_{k^{\mathrm{sep}}}$, and put $\mathcal A_t:=(q_t)_*\underline{\mathbb F_\ell}_{\mathcal C_t}$. On $V_t$, we have
+On $V_t$, we have
 \[
 \mathcal M_t
 =\mathcal L_\chi(f(x))\otimes_{\mathbb F_\ell}\mathcal L_\chi(t-x)
 \cong\mathcal L_\chi((t-x)f(x))
-\cong(\mathcal A_t|_{V_t})_\chi,
+\cong(\mathcal A_t|_{V_t})_\chi.
 \]
-where the $\chi$-isotypic subsheaf $(\mathcal A_t|_{V_t})_\chi=\left.\operatorname{Ker}\!\left(\iota_t^*+\operatorname{id}_{\mathcal A_t}\right)\right|_{V_t}$, where $\iota_t:\mathcal C_t\to\mathcal C_t$ is the involution $(x,y)\mapsto(x,-y)$. The first isomorphism is given by multiplication of local square roots
+The first isomorphism is given by multiplication of local square roots
 \[
-\sqrt{f(x)}\sqrt{t-x}=\sqrt{(t-x)f(x)},
+\sqrt{f(x)}\sqrt{t-x}=\sqrt{(t-x)f(x)}.
 \]
-and the last isomorphism follows from \cref{fact:isotypic-kummer-artin-schreier}. The involution $\iota_t$ induces $(a,b)\mapsto(b,a)$ on unramified stalks of $\mathcal A_t$. Since $(\iota_t^*)^2=\operatorname{id}_{\mathcal A_t}$, the projectors $e_\pm:=\frac{\operatorname{id}_{\mathcal A_t}\pm\iota_t^*}{2}$ give
+The involution $\iota_t$ induces $(a,b)\mapsto(b,a)$ on unramified stalks of $\mathcal A_t$. 
+Since $(\iota_t^*)^2=\operatorname{id}_{\mathcal A_t}$, we have the projectors $e_\pm:=\frac{\operatorname{id}_{\mathcal A_t}\pm\iota_t^*}{2}$, thus
 \[
+\begin{aligned}
 \mathcal A_t
-\cong\operatorname{Im}(e_+)\oplus\operatorname{Im}(e_-)
-\cong\underline{\mathbb F_\ell}_{\mathbb P^1}\oplus(i_t)_*\mathcal M_t.
+&\cong\operatorname{Im}(e_+)\oplus\operatorname{Im}(e_-)\\
+&\cong\operatorname{Im}(e_+)\oplus(i_t)_*i_t^*\operatorname{Im}(e_-)\\
+&\cong\underline{\mathbb F_\ell}_{\mathbb P^1}\oplus(i_t)_*\left(\left.\operatorname{Ker}\!\left(\iota_t^*+\operatorname{id}_{\mathcal A_t}\right)\right|_{V_t}\right)\\
+&\cong\underline{\mathbb F_\ell}_{\mathbb P^1}\oplus(i_t)_*(\mathcal A_t|_{V_t})_\chi\\
+&\cong\underline{\mathbb F_\ell}_{\mathbb P^1}\oplus(i_t)_*\mathcal M_t.
+\end{aligned}
 \]
-Here $\operatorname{Im}(e_+)$ is the constant summand, while $\operatorname{Im}(e_-)|_{V_t}\cong\mathcal M_t$; both $\operatorname{Im}(e_-)$ and $(i_t)_*\mathcal M_t$ have zero stalks at the branch points.
+The unit $\eta$ of $i_t^*\dashv(i_t)_*$ is an isomorphism on $\operatorname{Im}(e_-)$ since it is an isomorphism over $V_t$ and both $\operatorname{Im}(e_-)$ and $(i_t)_*\mathcal M_t$ have zero stalks at the branch points.
 Consequently,
 \[
 \begin{aligned}
@@ -1501,6 +1537,8 @@ Since the Weil pairing gives $G_\ell\le\mathrm{Sp}_{2g}(\mathbb F_\ell)$, and $G
 $
 G_\ell=\mathrm{Sp}_{2g}(\mathbb F_\ell)
 $. 
+
+
 
 \newpage 
 \appendix
@@ -1927,8 +1965,32 @@ H\subseteq\pi
 For an open subgroup $H\subseteq\pi$, let $f_H:Y_H\to U$ denote the cover corresponding to the $\pi$-set $\pi/H$, and let $y_H:\operatorname{Spec}(K^{\mathrm{sep}})\to Y_H$ be the lift of $u_0$ corresponding to the coset $H$. Its degree is $\left[\pi:H\right]$. Unpointed connected covers correspond, up to $U$-isomorphism, to conjugacy classes of open subgroups; c.f. \cite[Theorem~58.6.2, Tag~0BND]{StacksProject}.
 \end{custom}
 
+\begin{definition}[Finite \'{E}tale Torsor]\label{def:finite-etale-torsor}
+Let $G:\mathsf{Grp}^{\mathrm{fin}}$ and let $G_U:=\coprod_{g\,:\,G}U$ be the constant group scheme over $U$. A \textit{finite étale right $G$-torsor} over $U$ is a finite étale surjective morphism $f:Y\to U$ equipped with a right action $\alpha:Y\times_U G_U\to Y$ over $U$ such that
+\[
+(\operatorname{pr}_Y,\alpha):Y\times_U G_U\xrightarrow{\sim}Y\times_U Y
+\]
+is an isomorphism.
+Equivalently, the induced $G$-action on the set of points of every geometric fibre of $f$ is free and transitive; c.f. \cite[\S39.11, Tag~0497]{StacksProject}.
+For a geometric point $u:\operatorname{Spec}(K^{\mathrm{sep}})\to U$, choosing $y_0:Y_u(K^{\mathrm{sep}})$ gives a noncanonical bijection $G\xrightarrow{\sim}Y_u(K^{\mathrm{sep}})$, given by $g\mapsto y_0g$.
+\end{definition}
+
 \begin{custom}{Normal Subgroups and Torsors}\label{prop:etale-normal-subgroups-torsors}
 For an open normal subgroup $N\triangleleft\pi$, put $G:=\pi/N$. The cover corresponding to the left $\pi$-set $G$ is a connected finite \'{e}tale right $G$-torsor, with its right action induced by right translations on $G$; c.f. \cite[\S58.7, Tag~03SF]{StacksProject}.
+\end{custom}
+
+\begin{custom}{Finite \'{E}tale Torsor Correspondence}\label{prop:finite-etale-torsor-correspondence}
+Fix a finite group $G$ with the discrete topology. By \cref{thm:finite-etale-correspondence}, there is a bijection
+\[
+\left\{
+\begin{gathered}
+\text{pointed finite \'{e}tale right $G$-torsors over $(U,u_0)$}\\
+\text{up to pointed $G$-equivariant isomorphism}
+\end{gathered}
+\right\}
+\simeq \operatorname{Hom}_{\mathrm{cont}}(\pi,G).
+\]
+For a lift $y_0\in\omega_{u_0}(Y)$, the homomorphism corresponding to $(Y,y_0)$ is determined by $\gamma\cdot y_0=y_0\cdot\varphi(\gamma)$. Conversely, $\varphi$ gives the cover with fibre $G$ pointed at $1_G$, with $\pi$ acting on the left by $\gamma\cdot g=\varphi(\gamma)g$ and $G$ acting by right multiplication. Forgetting $y_0$ gives homomorphisms up to conjugation by $G$. Connected torsors correspond to surjective homomorphisms.
 \end{custom}
 
 \begin{custom}{Arithmetic and Geometric Fundamental Groups}\label{prop:arithmetic-geometric-fundamental-groups}
@@ -2059,42 +2121,6 @@ g^*\mathbf Rf_\varepsilon K
 which are isomorphisms if $\varepsilon=!$ OR if $\varepsilon=*$ and $f$ is proper or $g$ is smooth; c.f. \cite[Theorems~59.91.11 and~59.89.2, and Lemma~63.9.4]{StacksProject}.
 Additionally, if $\varepsilon=!$ OR if $\varepsilon=*$ and $f$ is smooth and proper, then $\mathbf R^qf_{\varepsilon}\mathcal F$ is lisse for $q:\mathbb N$ and $\mathcal F:\mathsf{LocSys}_{\Lambda}(X)$. 
 \end{custom}
-
-\subsection{Tannakian Formalism}\label{subsec:tannakian-formalism}
-
-In 1939, Tannaka showed that compact groups can be recovered from their finite-dimensional unitary representations \cite{Tannaka1939}. Grothendieck later introduced the Tannakian formalism \cite[\S1]{Milne2025TannakianOrigins}, which provides a general framework for what was discussed in \cref{subsec:complex-local-systems} and \cref{subsec:ell-adic-local-systems}.
-
-\begin{definition}[Neutral Tannakian Category]A \textit{neutral tannakian category} $\mathsf{C}$ over $\Lambda:\mathsf{Field}$ is a rigid symmetric monoidal abelian $\Lambda$-linear category, equipped with an exact faithful $\Lambda$-linear symmetric monoidal functor called the \textit{fibre functor}
-  $$\omega:\mathsf{C}\rightarrow \mathsf{Vect}_\Lambda^{\mathrm{fin}}$$
-  and is such that the scalar map $\Lambda\xrightarrow{\sim}\mathrm{End}(\mathbf 1)$ is an isomorphism. 
-\end{definition}
-
-Suppose $\Lambda:\mathsf{Field}$ is one of $\mathbb C$, $\mathbb Q_\ell$, or $\mathbb F_\ell$  with $\ell\ne \mathrm{char}(k)$ for $k:\mathsf{Field}$, then
-the category $\mathsf{LocSys}_{\Lambda}(U)$ of local systems or lisse sheaves on $U:\mathsf{Man}_{\mathbb C}$ or $U:\mathsf{Var}_{k}$ is a neutral tannakian category. 
-Its fibre functor is 
-$$\omega_{u_0}:\mathsf{LocSys}_{\Lambda}(U)\rightarrow \mathsf{Vect}_{\Lambda}^{\mathrm{fin}},\qquad \mathcal F\mapsto \mathcal F_{u_0}$$
-at a base point $u_0:U$ or geometric point $u_0:\mathrm{Spec}(K^{\mathrm{sep}})\rightarrow U$.
-
-
-\begin{definition}[Tannakian Group]Let $\mathsf C$ be a neutral Tannakian category over $\Lambda:\mathsf{Field}$ with fibre functor $\omega:\mathsf{C}\rightarrow \mathsf{Vect}_\Lambda^{\mathrm{fin}}$, then its \textit{Tannakian group} is the functor $G:\mathsf{Alg}_\Lambda\rightarrow\mathsf{Grp}$
-  $$G(R)=\mathrm{Aut}^{\otimes}(\omega_R),\qquad \omega_R(\mathcal F):=\omega(\mathcal F)\otimes_\Lambda R,\qquad {\mathcal F:\mathsf C}$$
-  where $\mathrm{Aut}^\otimes$ denotes the natural automorphisms compatible with tensor products and the tensor unit. 
-  Moreover, the \textit{monodromy group} of $\mathcal F:\mathsf C$ is the functor $G_\mathcal{F}:\mathsf{Alg}_\Lambda\rightarrow\mathsf{Grp}$
-  $$G_{\mathcal F}(R)=\mathrm{Aut}^\otimes(\omega_R\mid_{\langle\mathcal F\rangle_\otimes})$$
-  where $\langle\mathcal F\rangle_\otimes$ is the strictly full subcategory of $\mathsf C$ consisting of subquotients of finite direct sums of tensor products of $\mathcal F$ and $\mathcal F^\vee$, including the empty tensor product $\mathbf1$. 
-  We remark that this subcategory is also neutral Tannakian over the same field. 
-\end{definition}
-
-\begin{theorem}[Tannakian Reconstruction Theorem]
-  Let $\mathsf C$ be a neutral Tannakian category over $\Lambda:\mathsf{Field}$ with fibre functor $\omega:\mathsf{C}\rightarrow \mathsf{Vect}_\Lambda^{\mathrm{fin}}$, then its Tannakian group $G:\mathsf{Alg}_\Lambda\rightarrow\mathsf{Grp}$ is representable as an affine group scheme. Moreover $\omega$ induces a $\Lambda$-linear symmetric monoidal equivalence of categories
-  $$\mathsf{C}\simeq^{\otimes}\mathsf{Rep}^{\mathrm{alg},\mathrm{fin}}_\Lambda(G)$$
-  where the right hand side is the category of algebraic representations of an affine group scheme. 
-\end{theorem}
-
-\begin{proof}
-c.f. \cite[Theorem~2.11]{DeligneMilne1982}.
-\end{proof}
-
 
 % \subsection{Tate Twists}\label{app:tate-twists}
 %
