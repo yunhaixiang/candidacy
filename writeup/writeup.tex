@@ -554,7 +554,7 @@ a(\widetilde u\cdot g)=\rho(g)^{-1}a(\widetilde u)
 where the last identification is given by $s(q(\widetilde{u}))=[\widetilde{u},a(\widetilde{u})]$ for every $\widetilde{u}:q^{-1}(V)$. 
 \footnotetext{Continuity alone suffices: since $f_\rho$ is a local biholomorphism, every continuous section is locally a holomorphic inverse of $f_\rho$, and hence is holomorphic.}
 
-\parlabel{par:complex-monodromy-equivalence}From \cref{par:representation-local-system}, we see that for each $U:\mathsf{Man}_{\mathbb C}$ and $u_0:U$, there are symmetric monoidal $\mathbb C$-linear equivalences of categories \cite[\S~7.2]{MacPherson1990}
+\parlabel{par:complex-monodromy-equivalence}From \cref{par:representation-local-system}, we see that for each connected $U:\mathsf{Man}_{\mathbb C}$ and base point $u_0:U$, there is a symmetric monoidal $\mathbb C$-linear equivalence of categories \cite[\S~7.2]{MacPherson1990}
 \[
 \begin{aligned}
 \mathsf{LocSys}_{\mathbb C}(U)
@@ -581,7 +581,7 @@ $\bigl(\mathbf R^qf_*\underline{\mathbb C}\bigr)_{u_0}\cong\mathrm H^q(E_{u_0},\
 We now develop the $\ell$-adic analogues of the constructions in \cref{subsec:complex-local-systems}.
 
 In number theory, $\ell$-adic Galois representations are ubiquitous and encode a lot of intricate arithmetic information. 
-Let $E:\mathsf{Curv}_k^{\mathrm{sm}}$ be an elliptic curve over a field $k:\mathsf{Field}$, recall that its Tate module at a prime $\ell:\mathbb N$ is the $\mathbb Z_\ell[\Gamma_k]$-module, 
+Let $E:\mathsf{Curv}_k^{\mathrm{sm}}$ be an elliptic curve over a field $k:\mathsf{Field}$ and let $\ell:\mathbb N$ be a prime with $\ell\ne\operatorname{char}(k)$. Recall that its Tate module at $\ell$ is the $\mathbb Z_\ell[\Gamma_k]$-module
 $$\mathrm{T}_\ell(E)=\lim_{\longleftarrow}E[\ell^n]$$
 where $\Gamma_k=\mathrm{Gal}(k^{\mathrm{sep}}/k)$. In other words, it is an (continuous) $\ell$-adic Galois representation
 $$\rho_{E,\ell}:\Gamma_k\rightarrow\mathrm{Aut}_{\mathbb Z_\ell}(\mathrm{T}_\ell (E))$$
@@ -890,9 +890,9 @@ For an étale morphism $a:V\to X$ of finite type, the \textit{compactly-supporte
 \operatorname{supp}(s)\text{ is proper over }k\right\}:\mathsf{Mod}_{\Lambda}.
 \end{aligned}
 \]
-The \textit{compactly-supported cohomology} are defined by
+The \textit{compactly-supported cohomology groups} are defined by
 \[
-\mathbf R\Gamma_c(V,\mathcal F):=\mathrm H^q\bigl(\mathbf R\Gamma_c(V,\mathcal F)\bigr).
+\mathrm H_c^q(V,\mathcal F):=\mathrm H^q\bigl(\mathbf R\Gamma_c(V,\mathcal F)\bigr)
 \]
 for $q:\mathbb Z$; c.f. \cite[Definition~63.12.1, Tag~0GJZ]{StacksProject}.
 
@@ -1142,8 +1142,8 @@ For $K:\mathsf{Perv}(X,\Lambda)$ such that $\mathbf Rf_!K,\mathbf Rf_*K:\mathsf{
 f_{!*}K:=\operatorname{Im}_{\mathsf{Perv}(Y,\Lambda)}
 \left(\mathbf Rf_!K\longrightarrow\mathbf Rf_*K\right),
 \]
-called the \textit{middle direct image}, where the arrow is the forgetting supports from \cref{par:forget-supports}. 
-This upgrades to a functor $f_{!*}:\mathsf{Perv}(X,\Lambda)\rightarrow \mathsf{Perv}(Y,\Lambda)$ and commutes with Verdier duality:
+called the \textit{middle direct image} of $K$, where the arrow above is the forgetting supports map from \cref{par:forget-supports}. 
+Middle direct image is functorial and commutes with Verdier duality via the natural isomorphism
 $
 \mathbb D_Y(f_{!*}K)\cong f_{!*}(\mathbb D_XK).
 $
@@ -2119,7 +2119,7 @@ g^*\mathbf Rf_\varepsilon K
 \qquad \varepsilon:\{!,*\}.
 \]
 which are isomorphisms if $\varepsilon=!$ OR if $\varepsilon=*$ and $f$ is proper or $g$ is smooth; c.f. \cite[Theorems~59.91.11 and~59.89.2, and Lemma~63.9.4]{StacksProject}.
-Additionally, if $\varepsilon=!$ OR if $\varepsilon=*$ and $f$ is smooth and proper, then $\mathbf R^qf_{\varepsilon}\mathcal F$ is lisse for $q:\mathbb N$ and $\mathcal F:\mathsf{LocSys}_{\Lambda}(X)$. 
+If $f$ is smooth and proper, then $\mathbf R^qf_{\varepsilon}\mathcal F$ is lisse for each $\varepsilon:\{!,*\}$, $q:\mathbb N$, and $\mathcal F:\mathsf{LocSys}_{\Lambda}(X)$.
 \end{custom}
 
 % \subsection{Tate Twists}\label{app:tate-twists}
