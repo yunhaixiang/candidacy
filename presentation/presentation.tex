@@ -168,11 +168,13 @@ $\mathcal J[\ell]$ is the full symplectic group $\mathrm{Sp}_{2g}(\mathbb F_\ell
   \begin{tikzpicture}[x=1mm,y=1mm,
       declare function={
         viewx(\x,\y)=32*\x/(1+.24*\y);
-        viewy(\y,\z)=(8*\y+\z)/(1+.24*\y);
+        viewy(\y,\z)=(8.7*\y+\z)/(1+.24*\y);
         worldx(\a,\r)=\r*cos(2*\a-90);
         worldy(\a,\r)=\r*sin(2*\a-90);
         liftx(\a,\r)=viewx(worldx(\a,\r),worldy(\a,\r));
         lifty(\a,\r)=viewy(worldy(\a,\r),31.5+12.5*sqrt(\r)*cos(\a));
+        rimy(\a,\r,\d)=lifty(\a,\r)-\d/(1+.24*worldy(\a,\r));
+        lowerdepth(\a,\r)=.75*max(0,cos(2*\a)-.24*\r)/(1-.24*\r);
         basex(\a)=viewx(cos(\a),sin(\a));
         basey(\a)=viewy(sin(\a),0);
       }]
@@ -206,38 +208,65 @@ $\mathcal J[\ell]$ is the full symplectic group $\mathrm{Sp}_{2g}(\mathbb F_\ell
       (positive-root) -- (base-root);
     \fill[ink] (base-root) circle[radius=1mm];
     \node[above right=1mm] at (base-root) {$u=1$};
-    \node[text=muted,right=1.2mm] at ([yshift=20.2mm]base-root) {$z\longmapsto z^2$};
+    \node[text=muted,right=7mm] at ([yshift=20.2mm]base-root) {$z\longmapsto z^2$};
 
-    % Height records Re(z). At the coincident heights, draw an overpass.
-    \def\bandinner{.81}
-    \def\bandouter{1.19}
-    \foreach \start/\finish/\trail in {0/180/accent,180/360/bronze}{
-      \shade[top color=\trail!11!paper,bottom color=\trail!27!paper]
-        plot[variable=\a,domain=\start:\finish,samples=45]
+    % Angles where the centreline of the strip is seen edge-on.
+    \def\bandinner{.74}
+    \def\bandouter{1.20}
+    \def\topstart{81.5}
+    \def\topend{278.5}
+    \foreach \start/\finish/\light/\shadecolor/\edgecolor in {%
+      0/\topstart/plum!43!paper/plum!30!paper/plum!53!paper,
+      \topend/360/plum!43!paper/plum!30!paper/plum!53!paper,
+      \topstart/\topend/white/accent!18!paper/accent!34!paper%
+    }{
+      \shade[top color=\light,bottom color=\shadecolor]
+        plot[variable=\a,domain=\start:\finish,samples=61]
           ({liftx(\a,\bandouter)},{lifty(\a,\bandouter)})
-        -- plot[variable=\a,domain=\finish:\start,samples=45]
+        -- plot[variable=\a,domain=\finish:\start,samples=61]
           ({liftx(\a,\bandinner)},{lifty(\a,\bandinner)}) -- cycle;
       \foreach \edge in {\bandinner,\bandouter}{
-        \draw[\trail!54!paper,line width=.65pt]
-          plot[variable=\a,domain=\start:\finish,samples=45]
+        \draw[draw=\edgecolor,line width=.5pt]
+          plot[variable=\a,domain=\start:\finish,samples=61]
             ({liftx(\a,\edge)},{lifty(\a,\edge)});
       }
+    }
+    % Taper the lower rim to zero at the two ends of its visible arc.
+    \pgfmathsetmacro{\lowerstart}{180-acos(.24*\bandouter)/2}
+    \pgfmathsetmacro{\lowerend}{360-\lowerstart}
+    \foreach \start/\finish/\depth in {-45/45/.75,\lowerstart/\lowerend/{lowerdepth(\a,\bandouter)}}{
+      \shade[top color=plum!47!paper,bottom color=plum!33!paper]
+        plot[variable=\a,domain=\start:\finish,samples=41]
+          ({liftx(\a,\bandouter)},{lifty(\a,\bandouter)})
+        -- plot[variable=\a,domain=\finish:\start,samples=41]
+          ({liftx(\a,\bandouter)},{rimy(\a,\bandouter,\depth)}) -- cycle;
+      \draw[white!76!accent,line width=.4pt]
+        plot[variable=\a,domain=\start:\finish,samples=41]
+          ({liftx(\a,\bandouter)},{lifty(\a,\bandouter)});
+    }
+    \foreach \start/\finish/\trail in {\topstart/180/accent,180/\topend/bronze}{
       \draw[\trail,line width=1.2pt]
         plot[variable=\a,domain=\start:\finish,samples=61]
           ({liftx(\a,1)},{lifty(\a,1)});
     }
-    \draw[bronze,line width=1.2pt,preaction={draw=bronze!19!paper,line width=3.6pt}]
+    \draw[bronze,line width=1.2pt,preaction={draw=accent!14!paper,line width=3.6pt}]
       plot[variable=\a,domain=264:276,samples=15]
         ({liftx(\a,1)},{lifty(\a,1)});
+    % Dash the parts of the lifts that run on the far face of the strip.
+    \foreach \start/\finish/\trail in {0/\topstart/accent,\topend/360/bronze}{
+      \draw[\trail,line width=1.2pt,dash pattern=on 3.2pt off 1.9pt]
+        plot[variable=\a,domain=\start:\finish,samples=45]
+          ({liftx(\a,1)},{lifty(\a,1)});
+    }
     \foreach \start/\finish/\trail in {50/57/accent,306/313/bronze}{
-      \draw[\trail,line width=1.2pt,-{Stealth[length=2.7mm]}]
+      \draw[\trail,line width=1.2pt,dash pattern=on 0pt off 10mm,-{Stealth[length=2.7mm]}]
         plot[variable=\a,domain=\start:\finish,samples=12]
           ({liftx(\a,1)},{lifty(\a,1)});
     }
     \fill[accent] (positive-root) circle[radius=1mm];
     \fill[bronze] (negative-root) circle[radius=1mm];
     \node[above=2mm,text=accent] at (positive-root) {$z=1$};
-    \node[below left=2.2mm,text=bronze] at (negative-root) {$z=-1$};
+    \node[below left=2.2mm,xshift=-4mm,text=bronze] at (negative-root) {$z=-1$};
     \node[text=accent] at (42,40) {$\widetilde\gamma_+$};
     \node[text=bronze] at (-42,40) {$\widetilde\gamma_-$};
   \end{tikzpicture}\par
@@ -258,7 +287,7 @@ $\mathcal J[\ell]$ is the full symplectic group $\mathrm{Sp}_{2g}(\mathbb F_\ell
 
 \section{Perverse Sheaves and Middle Convolution}
 
-\section{Mod-\texorpdfstring{$\ell$}{l} Monodromy of Hyperelliptic Jacobians}
+\section{Monodromy of Hyperelliptic Jacobians}
 
 
 \end{document}
