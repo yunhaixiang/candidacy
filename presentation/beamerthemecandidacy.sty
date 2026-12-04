@@ -1,0 +1,106 @@
+\ProvidesPackage{beamerthemecandidacy}[2026/12/03 Candidacy presentation]
+
+\RequirePackage{libertinus}
+\RequirePackage{microtype}
+\RequirePackage{tabularx}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+
+\usefonttheme{serif}
+\usefonttheme{professionalfonts}
+
+\definecolor{paper}{HTML}{FAF8F3}
+\definecolor{ink}{HTML}{2B2032}
+\definecolor{plum}{HTML}{2D1C3D}
+\definecolor{accent}{HTML}{67477E}
+\definecolor{muted}{HTML}{655A6C}
+\definecolor{rulecolor}{HTML}{D8CDDE}
+\definecolor{wash}{HTML}{EFE8F2}
+\definecolor{lavender}{HTML}{DCBDF3}
+\definecolor{bronze}{HTML}{915119}
+
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{section heading}{fg=muted}
+\setbeamercolor{footline}{fg=muted}
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamersize{text margin left=10mm,text margin right=10mm}
+\setbeamercovered{invisible}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=7mm,dp=1mm,leftskip=10mm]{section heading}
+    \small\bfseries\insertsectionhead
+  \end{beamercolorbox}}
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3.5mm,dp=2.5mm]{footline}
+    \hbox to \paperwidth{\hfil
+      \footnotesize\insertframenumber\,/\,\inserttotalframenumber\hskip10mm}
+  \end{beamercolorbox}}
+\setbeamertemplate{frametitle}{}
+\setbeamertemplate{title page}{%
+  \centering\color{paper}%
+  {\small\scshape\color{lavender}\insertsubtitle\par}
+  \vspace{4mm}
+  {\usebeamerfont{title}\inserttitle\par}
+  \vspace{4mm}
+  \textcolor{lavender}{\rule{12mm}{.45pt}}\par
+  \vspace{3mm}
+  {\large\insertauthor\par}
+  \vspace{1mm}
+  {\small\color{lavender}\insertinstitute\par}
+  \vspace{3mm}
+  {\footnotesize\insertdate\par}}
+\setbeamertemplate{section page}{%
+  \centering\color{paper}%
+  {\small\scshape\color{lavender}Section \insertsectionnumber\par}
+  \vspace{3mm}
+  {\hypersetup{linkcolor=paper}\usebeamerfont{title}\insertsectionhead\par}}
+\hypersetup{colorlinks,linkcolor=accent,citecolor=accent,urlcolor=accent}
+
+\newcounter{slideitem}[section]
+\renewcommand{\theslideitem}{\thesection.\arabic{slideitem}}
+\resetcounteronoverlays{slideitem}
+\newif\ifcandidacyfirstitem
+\AddToHook{env/beamer@frameslide/begin}{\global\candidacyfirstitemtrue}
+\NewDocumentCommand{\slideitem}{o}{%
+  \par
+  \ifcandidacyfirstitem
+    \global\candidacyfirstitemfalse
+  \else
+    \addvspace{\bigskipamount}%
+    \pause
+  \fi
+  \noindent
+  \refstepcounter{slideitem}%
+  \textbf{\theslideitem\IfNoValueTF{#1}{.}{\enspace#1}}%
+  \enspace\ignorespaces}
+
+% Center the declarations at their natural width. Wrap long descriptions.
+\newsavebox{\notationtablebox}
+\NewDocumentEnvironment{notationtable}{+b}{%
+  \par\centering
+  \renewcommand{\arraystretch}{1.28}%
+  \sbox{\notationtablebox}{%
+    \begin{tabular}{@{}>{$}r<{$}@{\hspace{.4em}:\hspace{.4em}}>{$}l<{$}@{\hspace{1.2em}}l@{}}
+      #1
+    \end{tabular}}%
+  \ifdim\wd\notationtablebox>\linewidth
+    \begin{tabularx}{\linewidth}
+      {@{}>{$}r<{$}@{\hspace{.4em}:\hspace{.4em}}>{$}l<{$}@{\hspace{1.2em}}>{\raggedright\arraybackslash}X@{}}
+      #1
+    \end{tabularx}%
+  \else
+    \usebox{\notationtablebox}%
+  \fi\par
+}{}
+\NewDocumentEnvironment{typetable}{+b}{%
+  \par\smallskip
+  \renewcommand{\arraystretch}{1.2}%
+  \noindent\begin{tabularx}{\linewidth}
+    {@{}>{$}c<{$}@{\hspace{1.2em}}>{\raggedright\arraybackslash}X@{}}
+    #1
+  \end{tabularx}\par
+}{}
+
+\endinput

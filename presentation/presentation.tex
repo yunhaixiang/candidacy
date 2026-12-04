@@ -1,33 +1,129 @@
-\documentclass[aspectratio=169,11pt]{beamer}
+\documentclass[aspectratio=169,12pt,c,notheorems]{beamer}
 
 % Compile from this directory: latexmk -pdf -outdir=build presentation.tex
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
 \usepackage{amsmath,amssymb,mathtools}
 
-\usetheme{Madrid}
-\usefonttheme{professionalfonts}
-\definecolor{accent}{HTML}{176B70}
-\setbeamercolor{structure}{fg=accent}
-\setbeamercolor{alerted text}{fg=accent}
-\setbeamertemplate{navigation symbols}{}
-\setbeamertemplate{footline}[frame number]
+\usetheme{candidacy}
 
-% Metadata: replace the bracketed fields before presenting.
-\title{[Presentation title]}
-\author{[Your name]}
-\institute{[Department] \\ {[University]}}
-\date{[Presentation date]}
+\title{\texorpdfstring{Monodromy and Middle Convolution\\[.7mm]
+  of $\ell$-adic Perverse Sheaves}%
+  {Monodromy and Middle Convolution of l-adic Perverse Sheaves}}
+\subtitle{Candidacy Examination Presentation}
+\author{Yunhai Xiang}
+\institute{Department of Mathematics\\Western University}
+\date{\today}
+
+\AtBeginSection[]{%
+  {\setbeamercolor{background canvas}{bg=plum}
+   \begin{frame}[plain,c]
+     \sectionpage
+   \end{frame}}
+}
 
 \begin{document}
 
+{\setbeamercolor{background canvas}{bg=plum}
+ \begin{frame}[plain,c]
+   \titlepage
+ \end{frame}}
+
+\section{Introduction}
 \begin{frame}
-  \titlepage
+\slideitem We will use a type theory style notation in this stalk.
+
+\slideitem For example, $X:\mathsf{Set}$ declares $X$ is a set. 
+
 \end{frame}
 
-% Duplicate this frame to add slides.
-\begin{frame}{Slide title}
-  % Add your content here.
+\begin{frame}
+
+\slideitem The topic of this talk is monodromy groups, especially in the $\ell$-adic context. 
+
+\slideitem In particular, we will explain key ideas in the proof of Yu's theorem by Hall, which uses middle convolution for $\ell$-adic perverse sheaves developed by Katz. 
+
 \end{frame}
+
+
+
+\begin{frame}
+\slideitem[Yu's theorem.] Let $f:\mathbb F_q[x]$ be monic square-free
+of degree $2g\ge 2$, with $q$ odd. Set $U=\mathbb G_{a,\mathbb F_q}\setminus\mathrm V(f)$
+and let $\pi:\mathcal C\to U$ be smooth projective whose fibre
+over $t:U$ is the smooth projective completion of the hyperelliptic curve $$y^2=(t-x)f(x).$$
+Let $\mathcal J$ be the relative Jacobian of $\pi$, then for every prime $\ell:\mathbb N$ with $\ell\nmid 2q$, the \textit{geometric monodromy group} of
+$\mathcal J[\ell]$ is the full symplectic group $\mathrm{Sp}_{2g}(\mathbb F_\ell)$.
+\end{frame}
+
+\section{Monodromy}
+
+\begin{frame}{The square-root equation}
+  \slideitem On a small disc $V$ around $1$, the equation $$z(u)^2=u$$ has two
+  holomorphic branches $z_\pm:V\to\mathbb C^\times$ with $z_\pm(1)=\pm1$.
+
+  \slideitem Move $u$ once around $0$ along the loop
+  \[
+    \gamma:[0,1]\longrightarrow\mathbb C^\times,\qquad
+    t\longmapsto e^{2\pi it}.
+  \]
+  The branch values follow $\widetilde\gamma_\pm(t)=\pm e^{\pi it}$ and
+  end at $\mp 1$ when $t=1$.
+\end{frame}
+
+\begin{frame}{The sheaf of square roots}
+  \slideitem Let $\mathcal F$ be the sheaf of holomorphic
+  sections of the covering
+  \[
+    f:\mathbb C^\times\longrightarrow\mathbb C^\times,\qquad
+    \zeta\longmapsto\zeta^2.
+  \]
+  For $V:\mathsf{Open}(\mathbb C^\times)$,
+  \[
+    \begin{aligned}
+      \mathcal F(V)
+        &=\{z:V\to\mathbb C^\times\mid z\text{ holomorphic and }
+              (f\circ z)|^V=\mathrm{id}_V\}\\
+        &=\{z:V\to\mathbb C^\times\mid z\text{ holomorphic and }
+              z(u)^2=u\text{ for every }u:V\}.
+    \end{aligned}
+  \]
+
+  \slideitem[Local system of sets.] Every point has a small disc $V$ with two
+  branches, so $\mathcal F$ is locally constant. At $1$, evaluation identifies
+  the stalk with the fibre.
+  \[
+    \mathcal F|_V\cong\underline{\{+,-\}}_V,\qquad
+    \mathcal F_1=\{[z_+]_1,[z_-]_1\}
+      \xrightarrow[\mathrm{ev}_1]{\sim}f^{-1}(1)=\{1,-1\}.
+  \]
+\end{frame}
+
+\begin{frame}{Transport and permutation monodromy}
+  \slideitem[Transport.] Let $\gamma:[0,1]\to\mathbb C^\times$ be a path.
+  For $\zeta:f^{-1}(\gamma(0))$, let $\widetilde\gamma_\zeta$ be the unique
+  lift of $\gamma$ through $f$ starting at $\zeta$.
+  Using the evaluation identifications, we define the \textit{transport} as
+  \[
+    T_\gamma:\mathcal F_{\gamma(0)}\xrightarrow{\sim}\mathcal F_{\gamma(1)},
+    \qquad \zeta\longmapsto\widetilde\gamma_\zeta(1).
+  \]
+
+  \slideitem[Permutation monodromy.] For loops at $1$, transport gives
+  \[
+    \rho_{\mathcal F,1}:\pi_1^{\mathrm{top}}(\mathbb C^\times,1)
+    \longrightarrow\operatorname{Aut}_{\mathsf{Set}}(\mathcal F_1),
+    \qquad [\gamma]^n\longmapsto T_\gamma^n
+      =\bigl([z_+]_1\ [z_-]_1\bigr)^n.
+  \]
+  Here $\gamma(t)=e^{2\pi it}$.
+  The \textit{permutation monodromy group} is the image $\mathrm{S}_2$. 
+\end{frame}
+
+\section{Local Systems}
+
+\section{Perverse Sheaves and Middle Convolution}
+
+\section{Mod-\texorpdfstring{$\ell$}{l} Monodromy of Hyperelliptic Jacobians}
+
 
 \end{document}
